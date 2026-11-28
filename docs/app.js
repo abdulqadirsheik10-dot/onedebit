@@ -23,7 +23,7 @@ function drawReceipt({mode,title,detail,rows=[],address=null,error=false}){
 function evidenceRow(label,value,signature){
   const row=document.createElement('div');row.className='row';
   const name=document.createElement('strong'),amount=document.createElement('span'),link=document.createElement('a');
-  name.textContent=label;amount.textContent=value;link.textContent='Transaction ↗';
+  name.textContent=label;amount.textContent=value;link.textContent='Transaction ↗';link.setAttribute('aria-label','Inspect '+label+' transaction on Explorer');
   link.href=explorer('tx',signature);link.target='_blank';link.rel='noopener';
   row.append(name,amount,link);return row;
 }
@@ -44,7 +44,7 @@ function showExample(which){
   $('caseDesc').textContent=race?'Two independently signed attempts for the same saved order. Credits below come from the finalized transactions.':'The buyer persisted the order before sending it. After recovery, the seller returned the fictional city transit report.';
   $('rows').replaceChildren(...(race?proof.attempts.map((a,i)=>evidenceRow('Worker '+(i?'B':'A'),'Merchant credit +'+units(a.merchantCreditBaseUnits),a.signature)):
     [evidenceRow('Report order','Merchant credit +'+units(r.amountBaseUnits),recovery.payment)]));
-  $('cost').textContent=race?'Network fees: '+proof.attempts.map(a=>a.feeLamports.toLocaleString()+' lamports').join(' + ')+'. Receipt deposit: '+proof.storageLamports.toLocaleString()+' lamports.':'The original buyer received no transaction signature. Recovery used only the buyer address and saved order ID.';
+  $('cost').textContent=race?'Network fees: '+proof.attempts.map(a=>a.feeLamports.toLocaleString()+' lamports').join(' + ')+'. Receipt deposit: '+proof.storageLamports.toLocaleString()+' lamports.':'The seller returned no confirmation. Recovery used only the buyer address and saved order ID.';
 }
 async function verify(event){
   event.preventDefault();const current=++revision;
