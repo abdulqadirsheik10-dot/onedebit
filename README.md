@@ -4,6 +4,12 @@ Two workers can sign different Solana transactions for the same saved order. One
 
 **[Open the receipt checker](https://abdulqadirsheik10-dot.github.io/onedebit/)** · **[Inspect the devnet program](https://explorer.solana.com/address/5tYZusuSXshSAVEttWXVwWb4BGepsuyGS3BZ2fcmopvF?cluster=devnet)**
 
+## Verified devnet run
+
+On 28 November 2026, two separately signed submissions for one 7.50-token order both finalized. Worker A credited 0.00. Worker B credited 7.50. Each submission paid a 5,000-lamport transaction fee. One receipt retained a 1,544,320-lamport deposit. A second example deliberately dropped the HTTP reply, stopped the merchant, and recovered the payment from the buyer’s saved order in a new process. [Public evidence](docs/proof.json) · [Race receipt on Explorer](https://explorer.solana.com/address/HFsSDYP893cqU95FYnqhAjMXf9VLr9udqgL75pCFZ7d9?cluster=devnet) · [Deployment transaction](https://explorer.solana.com/tx/4QkWNbU2XzxoXsx1AHJvHFEUBSkafQZhWeEVgMKFU7Rmbx9RKVienztxKatXYP6PmGuTA5hgtgbu9RdR2hvNuSeC?cluster=devnet)
+
+The comparison run on a disposable local validator sent two ordinary SPL transfers with the same memo. Both credited 7.50, for a total of 15.00. [Local comparison](evidence/local-validator.json)
+
 ## Who it is for
 
 A developer operates multiple workers that buy a fixed-price API job. The buyer persists an opaque order ID before sending payment. If the response is lost or a second worker takes the same job, the developer wants to know whether the merchant was already paid. The public x402 discussions about [timeouts](https://github.com/x402-foundation/x402/issues/831) and [seller-side idempotency](https://github.com/x402-foundation/x402/issues/452) describe the problem and existing approaches. Seller-side storage is a good fit in a single service that retains its records. OneDebit is an opt-in settlement program for parties that need independent reconciliation across retries. There is no claim of x402 facilitator compatibility, commercial adoption or customer interviews.

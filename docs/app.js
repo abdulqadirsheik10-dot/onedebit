@@ -38,6 +38,9 @@ function showExample(which){
   drawReceipt({mode:'Published devnet record',title:units(r.amountBaseUnits)+' test tokens',
     detail:race?'One order was submitted twice. Only one attempt moved the purchase price.':'The seller dropped the HTTP reply. A fresh buyer process recovered this receipt while the seller was offline.',
     rows:[['Order',short($('order').value)],['Merchant account',short(r.merchantTokenAccount)],['Receipt',short(address)]],address});
+  $('report').hidden=race;
+  $('reportTitle').textContent=recovery.report.title;
+  $('reportTrips').textContent=recovery.report.passengerTrips.toLocaleString()+' passenger trips';
   $('caseDesc').textContent=race?'Two independently signed attempts for the same saved order. Credits below come from the finalized transactions.':'The buyer persisted the order before sending it. After recovery, the seller returned the fictional city transit report.';
   $('rows').replaceChildren(...(race?proof.attempts.map((a,i)=>evidenceRow('Worker '+(i?'B':'A'),'Merchant credit +'+units(a.merchantCreditBaseUnits),a.signature)):
     [evidenceRow('Report order','Merchant credit +'+units(r.amountBaseUnits),recovery.payment)]));
