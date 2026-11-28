@@ -8,7 +8,7 @@ const units=(base,decimals=2)=>{
   const digits=String(base).padStart(decimals+1,'0');
   return decimals ? digits.slice(0,-decimals)+'.'+digits.slice(-decimals):digits;
 };
-let proof, example='race', revision=0;
+let proof, example='race', revision=0, customLookup=false;
 function facts(rows){
   $('facts').replaceChildren(...rows.map(([key,value])=>{
     const row=document.createElement('div'),label=document.createElement('dt'),v=document.createElement('dd');
@@ -17,7 +17,6 @@ function facts(rows){
 }
 function drawReceipt({mode,title,detail,rows=[],address=null,error=false}){
   $('mode').textContent=mode;$('mode').classList.toggle('error',error);
-  $('receiptNo').textContent=address ? short(address) : '';
   $('receiptTitle').textContent=title;$('detail').textContent=detail;facts(rows);
   $('explore').hidden=!address;if(address)$('explore').href=explorer('address',address);
 }
@@ -29,17 +28,22 @@ function evidenceRow(label,value,signature){
   link.href=explorer('tx',signature);link.target='_blank';link.rel='noopener';
   action.append(link);row.append(name,amount,action);return row;
 }
-function showExample(which){
-  if(!proof)return;
-  revision++;example=which;
-  $('verify').disabled=false;
-  const race=which==='race',r=proof.receipt,recovery=proof.lostReply;
+function showExample(which,preserveLookup=false){
+  example=which;
+  if(!preserveLookup)customLookup=false;
+  const race=which==='race';
   $('race').setAttribute('aria-pressed',String(race));$('dropped').setAttribute('aria-pressed',String(!race));
-  $('buyer').value=r.buyer;$('order').value=race?r.order:recovery.order;
-  const address=race?proof.receiptAddress:recovery.address;
-  drawReceipt({mode:'Published devnet record',title:units(r.amountBaseUnits)+' test tokens',
-    detail:race?'One order was submitted twice. Only one attempt moved the purchase price.':'The seller dropped the HTTP reply. A fresh buyer process recovered this receipt while the seller was offline.',
-    rows:[['Order',short($('order').value)],['Merchant account',short(r.merchantTokenAccount)],['Receipt',short(address)]],address});
+  if(!proof)return;
+  const r=proof.receipt,recovery=proof.lostReply;
+  if(!preserveLookup){
+    revision++;
+    $('verify').disabled=false;
+    $('buyer').value=r.buyer;$('order').value=race?r.order:recovery.order;
+    const address=race?proof.receiptAddress:recovery.address;
+    drawReceipt({mode:'Published devnet record',title:units(r.amountBaseUnits)+' test tokens',
+      detail:race?'One order was submitted twice. Only one attempt moved the purchase price.':'The seller dropped the HTTP reply. A fresh buyer process recovered this receipt while the seller was offline.',
+      rows:[['Order',short($('order').value)],['Merchant account',short(r.merchantTokenAccount)],['Receipt',short(address)]],address});
+  }
   settlementTrace.draw(proof,race);
   $('report').hidden=race;
   $('reportTitle').textContent=recovery.report.title;
@@ -78,9 +82,19 @@ async function verify(event){
       detail:'Payment finalized. This receipt confirms settlement for the saved order.',
       rows:[['Merchant account',short(pub(72))],['Token mint',short(mint)],['Finalized slot',result.result.context.slot.toLocaleString()],['Receipt',short(address)]],address});
   }catch(error){if(current===revision)drawReceipt({mode:'Live status unknown',title:'Couldn’t verify settlement',detail:error.message+' Try again or inspect the account in Explorer.',address,error:true});}
-  finally{if(current===revision)$('verify').disabled=false;}
+  finally{
+    if(current===revision){
+      $('verify').disabled=false;
+      const panel=$('output');
+      const box=panel.getBoundingClientRect();
+      if(box.bottom<0 || box.top>window.innerHeight)panel.scrollIntoView({block:'center'});
+    }
+  }
 }
 $('lookup').addEventListener('submit',verify);
 for(const name of ['race','dropped'])$(name).addEventListener('click',()=>showExample(name));
-for(const id of ['buyer','order'])$(id).addEventListener('input',()=>{revision++;$('verify').disabled=false;drawReceipt({mode:'Custom lookup',title:'Ready to verify',detail:'Check this buyer and order against finalized devnet state.'});});
-fetch('proof.json').then(r=>{if(!r.ok)throw Error();return r.json()}).then(p=>{proof=p;showExample(example)}).catch(()=>drawReceipt({mode:'Example unavailable',title:'Enter a buyer and order',detail:'You can still verify any OneDebit receipt directly.'}));
+for(const id of ['buyer','order'])$(id).addEventListener('input',()=>{customLookup=true;revision++;$('verify').disabled=false;drawReceipt({mode:'Custom lookup',title:'Ready to verify',detail:'Check this buyer and order against finalized devnet state.'});});
+fetch('proof.json').then(r=>{if(!r.ok)throw Error();return r.json()}).then(p=>{proof=p;showExample(example,customLookup)}).catch(()=>{
+  $('traceSummary').textContent='Recorded example unavailable.';
+  if(!customLookup)drawReceipt({mode:'Example unavailable',title:'Enter a buyer and order',detail:'You can still verify any OneDebit receipt directly.'});
+});

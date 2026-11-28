@@ -65,7 +65,7 @@ const settlementTrace = (() => {
         const paid = BigInt(attempt.merchantCreditBaseUnits) > 0n;
         label(13, y - 2, 'Worker ' + (i ? 'B' : 'A'));
         label(13, y + 18, '+' + value, true);
-        route('M113 '+y+' H170 C219 '+y+' 214 106 265 106 H316', paid ? 'money' : 'retry', paid ? 80 : 1700, 1200);
+        route('M113 '+y+' H170 C219 '+y+' 214 106 265 106 H316', paid ? 'money' : 'retry', 80, paid ? 1200 : 1950);
         shape('circle', {cx:113,cy:y,r:5,class:'node'});
       });
       route('M330 106 H536', 'money', 1280, 850);
@@ -90,6 +90,7 @@ const settlementTrace = (() => {
     shape('path',{d:'M323 92l14 14-14 14-14-14z',class:'diamond'});
     shape('circle',{cx:323,cy:106,r:3,fill:'#a2efd6'});
     const summary = race ? 'Two signed attempts · one merchant credit' : 'Reply lost · receipt recovered with the seller offline';
+    document.getElementById('scopeTitle').textContent = race ? 'Recorded retry trace' : 'Recorded recovery trace';
     document.getElementById('traceName').textContent = race ? 'Concurrent retry' : 'Lost response';
     document.getElementById('traceDesc').textContent = summary;
     document.getElementById('traceSummary').textContent = summary;

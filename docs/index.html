@@ -7,10 +7,10 @@
   <title>OneDebit — Payment trace</title>
   <link rel="icon" href="media/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="vendor/ui/bootstrap.min.css">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=trace2">
   <script defer src="vendor/solana-web3.min.js"></script>
-  <script defer src="trace.js"></script>
-  <script defer src="app.js"></script>
+  <script defer src="trace.js?v=trace2"></script>
+  <script defer src="app.js?v=trace2"></script>
 </head>
 <body>
 <a class="visually-hidden-focusable skip" href="#main">Skip to payment trace</a>
@@ -35,7 +35,7 @@
       <p class="scopefoot" id="traceSummary">Loading transaction evidence.</p>
     </section>
     <section class="receipt" aria-labelledby="receiptTitle">
-      <div class="receipt-head"><span><img src="vendor/ui/receipt.svg" alt="">Settlement receipt</span><span id="receiptNo" class="receipt-ref"></span></div>
+      <div class="receipt-head"><span><img src="vendor/ui/receipt.svg" alt="">Settlement receipt</span></div>
       <div aria-live="polite" id="output"><p class="state" id="mode">Loading example</p><h2 id="receiptTitle">Checking record…</h2><p id="detail"></p><dl id="facts"></dl>
       <a id="explore" class="textlink" hidden target="_blank" rel="noopener">Inspect receipt <img src="vendor/ui/arrow-up-right.svg" alt=""></a></div>
     </section>
