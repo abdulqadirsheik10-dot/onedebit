@@ -2,13 +2,13 @@
 
 Two workers can sign different Solana transactions for the same saved order. OneDebit lets both finish while crediting the merchant for the purchase once. A restarted buyer can look up settlement from a public wallet address and the saved order ID, even if the merchant is offline.
 
-**[Open the receipt checker](https://abdulqadirsheik10-dot.github.io/onedebit/)** · **[Inspect the devnet program](https://explorer.solana.com/address/5tYZusuSXshSAVEttWXVwWb4BGepsuyGS3BZ2fcmopvF?cluster=devnet)**
+**[Watch the 73-second demo](https://www.youtube.com/watch?v=X6g_Dyy9Uuw)** · **[Open the receipt checker](https://abdulqadirsheik10-dot.github.io/onedebit/)** · **[Inspect the devnet program](https://explorer.solana.com/address/5tYZusuSXshSAVEttWXVwWb4BGepsuyGS3BZ2fcmopvF?cluster=devnet)**
 
 ## Verified devnet run
 
 On 28 November 2026, two separately signed submissions for one 7.50-token order both finalized. Worker A credited 0.00. Worker B credited 7.50. Each submission paid a 5,000-lamport transaction fee. One receipt retained a 1,544,320-lamport deposit. A second example deliberately dropped the HTTP reply, stopped the merchant, and recovered the payment from the buyer’s saved order in a new process. [Public evidence](docs/proof.json) · [Race receipt on Explorer](https://explorer.solana.com/address/HFsSDYP893cqU95FYnqhAjMXf9VLr9udqgL75pCFZ7d9?cluster=devnet) · [Deployment transaction](https://explorer.solana.com/tx/4QkWNbU2XzxoXsx1AHJvHFEUBSkafQZhWeEVgMKFU7Rmbx9RKVienztxKatXYP6PmGuTA5hgtgbu9RdR2hvNuSeC?cluster=devnet)
 
-The narrated demonstration starts with a fresh devnet run and then opens the published example in the browser. [Video run transaction records](evidence/video-run.json) · [Browser receipt](docs/media/receipt-checker.jpg)
+The narrated demonstration starts with a fresh devnet run and then opens the published example in the browser. The inspector animates the recorded transaction paths. It also provides a static view for people who prefer reduced motion. Its interface uses locally hosted Bootstrap components, Bootstrap Icons, Barlow and IBM Plex Mono. [Component sources and licenses](docs/vendor/ui/SOURCES.md). [Video run transaction records](evidence/video-run.json) · [Browser receipt](docs/media/receipt-checker.jpg)
 
 The comparison run on a disposable local validator sent two ordinary SPL transfers with the same memo. Both credited 7.50, for a total of 15.00. [Local comparison](evidence/local-validator.json)
 
