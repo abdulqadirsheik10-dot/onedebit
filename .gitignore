@@ -1,0 +1,8 @@
+node_modules/
+target/
+program/target/
+.env*
+*.keypair.json
+test-ledger/
+build/
+local-proof.json

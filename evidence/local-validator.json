@@ -1,0 +1,79 @@
+{
+  "baseline": {
+    "method": "Two ordinary token transfers bearing the same order ID in their memos",
+    "attempts": [
+      "4821erkkwUbyuY86FwdsogDQDBZ1N6eAdizUkJz2sF5XQa6raMbcZ8LxGds6VGRp6pXhr61J7XnVCQJQKS1yP1pp",
+      "3hABjzUnqkf8cLsieiskswogx4K6EXkFFR4XgbyD4WGiv5AUibwczgRiECR2HCEUZo7UZ4Szvt5EFXDTQVaSaKan"
+    ],
+    "creditedBaseUnits": "1500"
+  },
+  "lostReply": {
+    "order": "9441095cfdfd496d7fd26e98ca26d7fc8bd66e0a213005591aa3191ba0911311",
+    "address": "Fj5QQEFV9A4ibd2MmkBttmTobLSWHhrL4P53kZYxBogi",
+    "payment": "4VMLQrqAhiWJh4AhjM8f9H3Jgh45o9gZzs1BWU6J55QpA5mjeLLGwshYUPZAHkV3Y2ALoo5r8yxDyUV25tdT8q2F",
+    "lostHttpResponse": true,
+    "recoveredInFreshProcessWithSellerOffline": true,
+    "report": {
+      "title": "City transit ridership / 2026-Q3",
+      "source": "Fictional test dataset",
+      "passengerTrips": 18420
+    }
+  },
+  "cluster": "local validator",
+  "genesis": "4zsiQV2uRC2PArBHzww2jg6EK5xTtQMEHYtxK3zXgKhK",
+  "program": "5tYZusuSXshSAVEttWXVwWb4BGepsuyGS3BZ2fcmopvF",
+  "at": "2026-11-28T11:47:37.203Z",
+  "receiptAddress": "Fu2hKvTBEzeTKV8sSRkpYSYdi7uw9aLwfXXCgQ9CnizZ",
+  "receipt": {
+    "buyer": "Hmm6kjwiMDXeCmzaeF7oixzqgguVYw3FDxMNPBqCPgKM",
+    "order": "fd345d5e16b6fcea9e0d865e652ed7b954b6988fb7ec291aa666e555536b8d5d",
+    "merchantTokenAccount": "F59SawGGmNfWNgM59tYrFZzYMKUsaPvfdJYEAbRvadD7",
+    "mint": "FfP4JqHQTeNoRr8vV4kEByTXv9sVo9egY2pgauxBzpS7",
+    "amountBaseUnits": "750",
+    "requestHash": "32db72f2456415c620fd7ceb90c31c72ecef7be3749516550dae57a8d6d81240"
+  },
+  "merchantBefore": "0",
+  "merchantAfterRace": "750",
+  "decimals": 2,
+  "storageLamports": 2115840,
+  "attempts": [
+    {
+      "signature": "2xbUgTDp5tvBzCKsrZUhMpQW8D4c8QiA3FwuN6UWwcvmsjzLgUQesFw8wdqgB8bqm8uU4gVaDPmPnaW6c2ny6c5B",
+      "error": null,
+      "feeLamports": 5000,
+      "merchantCreditBaseUnits": "750"
+    },
+    {
+      "signature": "5toGAcvrF3pB4myxAumaDUncoEjrvyAUe83vaqJxUxbGmGBAnsFr9WkM5NrsT2xr2xchqS52aLGZhGYw5k6ACz4s",
+      "error": null,
+      "feeLamports": 5000,
+      "merchantCreditBaseUnits": "0"
+    }
+  ],
+  "conflict": {
+    "signature": "2WZa6TpfefhRscAKkMjFncF13Xzhmai2XcnPSrQ2WWbQkf3KkmaJK7g3wNThGGvZXsb8jhpzCVGqVJHPjBDP1s3h",
+    "error": {
+      "InstructionError": [
+        1,
+        {
+          "Custom": 41
+        }
+      ]
+    }
+  },
+  "fresh": {
+    "signature": "3eXNUZiKkg3Lj3y4xtbGBJLzgW3UYqyBVcJDTq7c8vjYuTbXrA4P9mhKU2QdJpz4CHqZnW7K21GQqEXhS7GJiG1M",
+    "error": null
+  },
+  "insufficient": {
+    "signature": "52KNbEkfoG2wERxXkhZpavEtCVV5GF3oqVPiFoHZikVAfWoDrnY1WsZyceSSDNaHjp77K1X3CHVmYdjpaRQZYMRH",
+    "error": {
+      "InstructionError": [
+        1,
+        {
+          "Custom": 1
+        }
+      ]
+    }
+  }
+}
