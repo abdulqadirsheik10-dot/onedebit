@@ -17,15 +17,17 @@ function facts(rows){
 }
 function drawReceipt({mode,title,detail,rows=[],address=null,error=false}){
   $('mode').textContent=mode;$('mode').classList.toggle('error',error);
+  $('receiptNo').textContent=address ? short(address) : '';
   $('receiptTitle').textContent=title;$('detail').textContent=detail;facts(rows);
   $('explore').hidden=!address;if(address)$('explore').href=explorer('address',address);
 }
 function evidenceRow(label,value,signature){
-  const row=document.createElement('div');row.className='row';
-  const name=document.createElement('strong'),amount=document.createElement('span'),link=document.createElement('a');
-  name.textContent=label;amount.textContent=value;link.textContent='Transaction ↗';link.setAttribute('aria-label','Inspect '+label+' transaction on Explorer');
+  const row=document.createElement('tr'), name=document.createElement('td');
+  const amount=document.createElement('td'), action=document.createElement('td'), link=document.createElement('a');
+  name.textContent=label;amount.textContent=value;
+  link.textContent=short(signature)+' ↗';link.setAttribute('aria-label','Inspect '+label+' transaction on Explorer');
   link.href=explorer('tx',signature);link.target='_blank';link.rel='noopener';
-  row.append(name,amount,link);return row;
+  action.append(link);row.append(name,amount,action);return row;
 }
 function showExample(which){
   if(!proof)return;
@@ -38,12 +40,13 @@ function showExample(which){
   drawReceipt({mode:'Published devnet record',title:units(r.amountBaseUnits)+' test tokens',
     detail:race?'One order was submitted twice. Only one attempt moved the purchase price.':'The seller dropped the HTTP reply. A fresh buyer process recovered this receipt while the seller was offline.',
     rows:[['Order',short($('order').value)],['Merchant account',short(r.merchantTokenAccount)],['Receipt',short(address)]],address});
+  settlementTrace.draw(proof,race);
   $('report').hidden=race;
   $('reportTitle').textContent=recovery.report.title;
   $('reportTrips').textContent=recovery.report.passengerTrips.toLocaleString()+' passenger trips';
   $('caseDesc').textContent=race?'Two independently signed attempts for the same saved order. Credits below come from the finalized transactions.':'The buyer persisted the order before sending it. After recovery, the seller returned the fictional city transit report.';
-  $('rows').replaceChildren(...(race?proof.attempts.map((a,i)=>evidenceRow('Worker '+(i?'B':'A'),'Merchant credit +'+units(a.merchantCreditBaseUnits),a.signature)):
-    [evidenceRow('Report order','Merchant credit +'+units(r.amountBaseUnits),recovery.payment)]));
+  $('rows').replaceChildren(...(race?proof.attempts.map((a,i)=>evidenceRow('Worker '+(i?'B':'A'),'+'+units(a.merchantCreditBaseUnits),a.signature)):
+    [evidenceRow('Report order','+'+units(r.amountBaseUnits),recovery.payment)]));
   $('cost').textContent=race?'Network fees: '+proof.attempts.map(a=>a.feeLamports.toLocaleString()+' lamports').join(' + ')+'. Receipt deposit: '+proof.storageLamports.toLocaleString()+' lamports.':'The seller returned no confirmation. Recovery used only the buyer address and saved order ID.';
 }
 async function verify(event){

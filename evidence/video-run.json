@@ -1,0 +1,71 @@
+{
+  "lostReply": {
+    "order": "9a74a984c0c7cf13b7d6557ce7007dbacccc8d38131fc81cde1e0b1dd66a02c2",
+    "address": "JFidnCkyficjfnn2wwb11tiFVPmLG835EG6WyYJFUF8",
+    "payment": "488iJdBFxD9SuMPFKkEJDX6hUFamAoS7LX6bhZ81sc4PMSHm4eTSDC7KdeXPFrW97JqzqcrEqJ5UVJMWoUxn3K1y",
+    "lostHttpResponse": true,
+    "recoveredInFreshProcessWithSellerOffline": true,
+    "report": {
+      "title": "City transit ridership / 2026-Q3",
+      "source": "Fictional test dataset",
+      "passengerTrips": 18420
+    }
+  },
+  "cluster": "devnet",
+  "genesis": "EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG",
+  "program": "5tYZusuSXshSAVEttWXVwWb4BGepsuyGS3BZ2fcmopvF",
+  "at": "2026-11-28T12:00:15.157Z",
+  "receiptAddress": "HacHZGA8sxSiDgZokhQx7TxSLJtXvSrRbUYmrD7puUeo",
+  "receipt": {
+    "buyer": "Hmm6kjwiMDXeCmzaeF7oixzqgguVYw3FDxMNPBqCPgKM",
+    "order": "b62c6d455d5f3bef2e4d7f8099acd9247d2331ed272452856cde517dc62f889e",
+    "merchantTokenAccount": "Ew85qCsraLTF5oy7sw6KseJm7YEnGeQW4tALBSpreTS",
+    "mint": "8prRrRcmx6PEtcm8zMpT5WzPYBXHDtr8KbBi6ZAAQ3DY",
+    "amountBaseUnits": "750",
+    "requestHash": "32db72f2456415c620fd7ceb90c31c72ecef7be3749516550dae57a8d6d81240"
+  },
+  "merchantBefore": "0",
+  "merchantAfterRace": "750",
+  "decimals": 2,
+  "storageLamports": 1544320,
+  "attempts": [
+    {
+      "signature": "2XYLsF8sHfhnMJGwBwGyziJmhTYuNE1ruRY65PwFeEDVwsVDmAn3Y67hHjpAd8LTcCVaKz8voDPqJ8iRBc53EPaG",
+      "error": null,
+      "feeLamports": 5000,
+      "merchantCreditBaseUnits": "750"
+    },
+    {
+      "signature": "5X6SgysYWgoX44MEZHrcAPUoA2cVYirHrZAGMcLuTY2WSUMvCDVFv2XyPwoAHE1gs45xkAvDfdUpcgPDJc5xTpPj",
+      "error": null,
+      "feeLamports": 5000,
+      "merchantCreditBaseUnits": "0"
+    }
+  ],
+  "conflict": {
+    "signature": "4ebs2c6qyFb4YSXYAwPBowHpS8Z1qSmEC8qieSEDroCX2PwdhcNDJ6hmpizsW44mFzBeQjp8NMSDpMr7dRDUZmxy",
+    "error": {
+      "InstructionError": [
+        1,
+        {
+          "Custom": 41
+        }
+      ]
+    }
+  },
+  "fresh": {
+    "signature": "37MDmVQjAo5Hpw35uqCqxoxMPAHPPjonMz88xaKys45uQBYEK3RRaTcFzQassRK9z5jek6rWTYsv6ZyzP4B8cgtP",
+    "error": null
+  },
+  "insufficient": {
+    "signature": "2ScfJKEszx5gJaHWA6DFHggkzhPb6ghWifoLW6Arj2MZdbbNnyegsbyKZvT8agck5g8Kv8oxg4prkjZK6EwaZ2FZ",
+    "error": {
+      "InstructionError": [
+        1,
+        {
+          "Custom": 1
+        }
+      ]
+    }
+  }
+}

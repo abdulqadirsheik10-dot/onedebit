@@ -39,8 +39,11 @@ async function submit(p) {
   const result=await connection.confirmTransaction({...p.lifetime,signature},'confirmed');
   return {signature,error:result.value.err};
 }
+console.log('Order ID:', quote.order.toString('hex'));
+console.log('Purchase price: 7.50 test tokens');
 const before=await balance();
 const prepared=await Promise.all(['worker-A','worker-B'].map(label=>prepare(quote,label)));
+console.log('Submitting two independently signed transactions for this order...');
 const attempts=await Promise.all(prepared.map(submit));
 assert(attempts.every(a=>a.error===null),JSON.stringify(attempts));
 assert.notEqual(attempts[0].signature,attempts[1].signature);
@@ -74,6 +77,12 @@ for(const attempt of attempts) {
   attempt.merchantCreditBaseUnits=(readBalance(tx.meta.postTokenBalances)-readBalance(tx.meta.preTokenBalances)).toString();
 }
 assert.deepEqual(attempts.map(a=>a.merchantCreditBaseUnits).sort(),['0','750']);
+for (const [i, attempt] of attempts.entries()) {
+  const tokens=(Number(attempt.merchantCreditBaseUnits)/100).toFixed(2);
+  console.log('Worker '+(i===0?'A':'B')+': merchant +'+tokens+', network fee '+attempt.feeLamports+' lamports');
+}
+console.log('Total merchant credit: 7.50 test tokens');
+console.log('Finalized receipt:', address.toBase58());
 const finalized=decodeReceipt(await reader.getAccountInfo(address,'finalized'));
 assert.deepEqual(finalized,receipt);
 const lostReply=await exerciseRecovery({connection,rpc,quote,prepare,submit});

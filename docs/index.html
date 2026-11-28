@@ -1,11 +1,58 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#183dad"><title>OneDebit · Payment recovery</title><link rel="stylesheet" href="style.css"><script defer src="vendor/solana-web3.min.js"></script><script defer src="app.js"></script></head>
-<body><header><div class="bar"><a class="brand" href="./" aria-label="OneDebit home"><span class="mark" aria-hidden="true">1</span>OneDebit</a><nav><a href="#evidence">Evidence</a><a href="https://github.com/abdulqadirsheik10-dot/onedebit">Source ↗</a></nav></div></header>
-<main><section class="intro"><p class="network"><span></span> Solana devnet</p><h1>Did this order <br>get paid?</h1><p class="lede">Recover a payment after a lost reply. Look up the order directly on Solana, even when the seller is offline.</p></section>
-<div class="workbench"><section class="lookup"><h2>Recover a receipt</h2><p>Try a recorded order or enter your own lookup details.</p><div class="choices" aria-label="Example orders"><button id="race" aria-pressed="true">Concurrent retry</button><button id="dropped" aria-pressed="false">Lost response</button></div>
-<form id="lookup"><label for="buyer">Buyer address</label><input id="buyer" required autocomplete="off" spellcheck="false"><label for="order">Saved order ID</label><input id="order" required autocomplete="off" spellcheck="false" pattern="[0-9a-fA-F]{64}" title="Enter a 64-character hexadecimal order ID"><button class="primary" id="verify">Verify on devnet <span aria-hidden="true">→</span></button></form>
-<p class="footnote">Read-only lookup. No wallet connection required.</p></section>
-<section class="paper" aria-labelledby="receiptTitle"><div class="paperhead"><span class="mini-mark">1/</span><span>SETTLEMENT RECEIPT</span></div><div aria-live="polite" id="output"><p class="state" id="mode">Recorded example</p><h2 id="receiptTitle">Payment record</h2><p id="detail">Loading the recorded devnet evidence.</p><dl id="facts"></dl><a id="explore" hidden target="_blank" rel="noopener">Inspect receipt on Explorer ↗</a></div><div class="paperend">ONEDEBIT &nbsp; / &nbsp; DEVNET</div></section></div>
-<section id="evidence"><div class="sectionhead"><h2>Recorded example evidence</h2><a href="proof.json">Raw proof ↗</a></div><p id="caseDesc"></p><div id="rows"></div><p class="footnote" id="cost"></p><div id="report" hidden><p class="reportlabel">Recovered API response · fictional dataset</p><h3 id="reportTitle"></h3><p id="reportTrips"></p></div></section>
-<details><summary>What does the receipt guarantee?</summary><p>A buyer and a saved order ID identify one receipt. The first payment records the terms and transfers tokens together. A matching retry credits the merchant zero. Changing those terms returns a conflict. Using a new order ID starts a separate purchase.</p><p>The receipt establishes payment. The seller remains responsible for delivery. Transactions can still incur a network fee.</p></details>
-<footer>OneDebit <span>Open-source payment recovery · MIT</span></footer></main></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173b4c">
+  <title>OneDebit — Payment trace</title>
+  <link rel="icon" href="media/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="vendor/ui/bootstrap.min.css">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="vendor/solana-web3.min.js"></script>
+  <script defer src="trace.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<a class="visually-hidden-focusable skip" href="#main">Skip to payment trace</a>
+<header class="mast"><div class="mast-inner">
+  <a class="wordmark" href="./" aria-label="OneDebit home"><img src="media/mark.svg" alt="">OneDebit</a>
+  <nav aria-label="Main navigation"><a href="#lookup">Look up an order</a><a href="https://github.com/abdulqadirsheik10-dot/onedebit"><img src="vendor/ui/github.svg" alt="">Source</a></nav>
+</div></header>
+<main id="main">
+  <div class="intro"><div><p class="network"><i aria-hidden="true"></i>Solana devnet</p><h1>Payment trace</h1></div>
+    <p class="lede">Follow a payment through a retry. Look up its receipt even after the seller goes offline.</p></div>
+  <div class="casebar"><div class="btn-group cases" role="group" aria-label="Recorded devnet examples">
+    <button type="button" class="btn" id="race" aria-pressed="true">Concurrent retry</button>
+    <button type="button" class="btn" id="dropped" aria-pressed="false">Lost response</button></div>
+    <span class="case-note">Recorded examples</span></div>
+  <div class="bench">
+    <section class="scope" aria-labelledby="scopeTitle">
+      <div class="scopehead"><h2 id="scopeTitle">Settlement trace</h2><button type="button" class="replay" id="replay" disabled><img src="vendor/ui/arrow-clockwise.svg" alt="">Replay</button></div>
+      <div class="drawing"><svg id="trace" viewBox="0 0 600 216" role="img" aria-labelledby="traceName traceDesc"><title id="traceName">Recorded settlement flow</title><desc id="traceDesc">Loading the recorded transactions.</desc>
+        <defs><pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#46616a"/></pattern></defs>
+        <rect width="600" height="216" fill="url(#dots)" opacity=".58"/><g id="plot"></g>
+      </svg></div>
+      <p class="scopefoot" id="traceSummary">Loading transaction evidence.</p>
+    </section>
+    <section class="receipt" aria-labelledby="receiptTitle">
+      <div class="receipt-head"><span><img src="vendor/ui/receipt.svg" alt="">Settlement receipt</span><span id="receiptNo" class="receipt-ref"></span></div>
+      <div aria-live="polite" id="output"><p class="state" id="mode">Loading example</p><h2 id="receiptTitle">Checking record…</h2><p id="detail"></p><dl id="facts"></dl>
+      <a id="explore" class="textlink" hidden target="_blank" rel="noopener">Inspect receipt <img src="vendor/ui/arrow-up-right.svg" alt=""></a></div>
+    </section>
+  </div>
+  <section class="look" aria-labelledby="lookTitle"><div class="secname"><h2 id="lookTitle">Receipt lookup</h2><p>Read finalized state using the buyer and saved order.</p></div>
+    <form id="lookup"><div><label class="form-label" for="buyer">Buyer address</label><input class="form-control" id="buyer" required autocomplete="off" spellcheck="false"></div>
+    <div><label class="form-label" for="order">Saved order ID</label><input class="form-control" id="order" required autocomplete="off" spellcheck="false" pattern="[0-9a-fA-F]{64}" title="Use the saved 64-character hexadecimal order ID"></div>
+    <button class="btn verify" id="verify">Verify on devnet <img src="vendor/ui/arrow-right.svg" alt=""></button></form>
+  </section>
+  <section class="records" id="evidence"><div class="evidence-head"><h2>Recorded transactions</h2><a class="textlink" href="proof.json"><img src="vendor/ui/file-earmark-code.svg" alt="">Raw proof</a></div>
+    <p id="caseDesc"></p>
+    <div class="table-responsive"><table class="table"><caption class="visually-hidden">Merchant credits and Explorer links for the selected recorded example</caption>
+    <thead><tr><th scope="col">Submission</th><th scope="col">Merchant credit</th><th scope="col">Signature</th></tr></thead><tbody id="rows"></tbody></table></div>
+    <p class="fine" id="cost"></p>
+    <section id="report" hidden><img src="vendor/ui/journal-text.svg" alt=""><div><p>Recovered API response · fictional dataset</p><h3 id="reportTitle"></h3><strong id="reportTrips"></strong></div></section>
+  </section>
+  <details><summary>What does this receipt guarantee?</summary><p>For a buyer and one saved order ID, the first successful payment records the terms and transfers the tokens together. A matching retry credits the merchant zero. Changing the price or destination causes a conflict. A new order ID starts a separate purchase.</p><p>The receipt proves payment. The seller handles delivery. Each submission can incur a network fee.</p></details>
+  <footer><a class="wordmark" href="./"><img src="media/mark.svg" alt="">OneDebit</a><a href="https://github.com/abdulqadirsheik10-dot/onedebit/blob/main/LICENSE">Open source · MIT</a></footer>
+</main>
+</body></html>

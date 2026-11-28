@@ -60,6 +60,7 @@ export async function exerciseRecovery({connection, rpc, quote, prepare, submit}
     if(serverFault)throw serverFault;
     assert(merchantAttempt?.signature);
     await close();
+    console.log('HTTP connection dropped after payment. Seller stopped.');
     await connection.confirmTransaction({...signed.lifetime,signature:merchantAttempt.signature},'finalized');
     // Fresh process receives only RPC, buyer public address and previously saved order ID.
     const cmd=fileURLToPath(new URL('./recover.mjs',import.meta.url));
@@ -67,9 +68,11 @@ export async function exerciseRecovery({connection, rpc, quote, prepare, submit}
     const independent=JSON.parse(stdout);
     assert.equal(independent.state,'paid');
     assert.equal(independent.address,address.toBase58());
+    console.log('Fresh buyer process recovered settlement:', independent.state);
     url=await listen();
     const response=await fetch(url+'/reports/'+savedOrder);
     assert.equal(response.status,200);assert.deepEqual(await response.json(),report);
+    console.log('Seller restarted. Report retrieved:', report.passengerTrips, 'fictional passenger trips');
     return {order:savedOrder,address:address.toBase58(),payment:merchantAttempt.signature,
       lostHttpResponse:true,recoveredInFreshProcessWithSellerOffline:true,report};
   } finally {if(server.listening)await close();await rm(journal,{recursive:true,force:true});}

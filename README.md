@@ -8,6 +8,8 @@ Two workers can sign different Solana transactions for the same saved order. One
 
 On 28 November 2026, two separately signed submissions for one 7.50-token order both finalized. Worker A credited 0.00. Worker B credited 7.50. Each submission paid a 5,000-lamport transaction fee. One receipt retained a 1,544,320-lamport deposit. A second example deliberately dropped the HTTP reply, stopped the merchant, and recovered the payment from the buyer’s saved order in a new process. [Public evidence](docs/proof.json) · [Race receipt on Explorer](https://explorer.solana.com/address/HFsSDYP893cqU95FYnqhAjMXf9VLr9udqgL75pCFZ7d9?cluster=devnet) · [Deployment transaction](https://explorer.solana.com/tx/4QkWNbU2XzxoXsx1AHJvHFEUBSkafQZhWeEVgMKFU7Rmbx9RKVienztxKatXYP6PmGuTA5hgtgbu9RdR2hvNuSeC?cluster=devnet)
 
+The narrated demonstration starts with a fresh devnet run and then opens the published example in the browser. [Video run transaction records](evidence/video-run.json) · [Browser receipt](docs/media/receipt-checker.jpg)
+
 The comparison run on a disposable local validator sent two ordinary SPL transfers with the same memo. Both credited 7.50, for a total of 15.00. [Local comparison](evidence/local-validator.json)
 
 ## Who it is for
